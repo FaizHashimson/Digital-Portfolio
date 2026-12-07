@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Navigation } from "@/components/navigation";
 import {
   Arrow,
@@ -7,6 +8,19 @@ import {
   Star,
 } from "@/components/portfolio-elements";
 import { profile, projects, toolGroups } from "@/lib/content";
+
+const certificates = [
+  {
+    label: "Microsoft Power BI",
+    image: "/images/certificate-power-bi.webp",
+    href: "https://coursera.org/verify/WLM7NBM5MTWY",
+  },
+  {
+    label: "IBM Cloud Operations",
+    image: "/images/certificate-cloud-operations.webp",
+    href: "https://coursera.org/verify/1UU9FGWO9U41",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -249,30 +263,30 @@ export default function HomePage() {
               </h2>
               <Star />
             </div>
-            <div className="education-grid">
-              <div className="qualification">
-                <h3>UiTM · Information Content Management</h3>
-                <p>Bachelor of Information Science (Hons) · 2024–2026</p>
-                <p>CGPA 3.74 · Dean’s List, Semesters 3–6</p>
-              </div>
-              <ol className="uni-projects">
-                <li>
-                  <span>01</span>Campus Job Board
-                </li>
-                <li>
-                  <span>02</span>Clinic Appointment System
-                </li>
-                <li>
-                  <span>03</span>Ikan Bandaraya Catch Management System
-                </li>
-              </ol>
+            <div className="qualification">
+              <h3>UiTM</h3>
+              <p>Information Content Management · 2024–2026</p>
+              <p>CGPA 3.74 · Dean’s List</p>
+              <p>Vice Chancellor’s Award</p>
             </div>
-            <div className="beyond-work">
-              <h3>Beyond work</h3>
-              <p>
-                K-Youth Nurture <span>·</span> Enactus Treasurer <span>·</span>{" "}
-                Records Transfer Volunteer
-              </p>
+            <div className="certificates">
+              <h3 className="script">selected certificates</h3>
+              <ul className="certificate-list">
+                {certificates.map(({ label, image, href }) => (
+                  <li key={label}>
+                    <a href={href} aria-label={`Verify ${label} certificate`}>
+                      <Image src={image} width={800} height={619} alt="" />
+                      <span>{label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="all-certificates"
+                href="https://drive.google.com/drive/folders/1tyZF449Efztdc2nPYU6SH2-Wg1pLg7nz"
+              >
+                view all certificates <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>

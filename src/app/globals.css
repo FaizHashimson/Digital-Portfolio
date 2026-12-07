@@ -1,5 +1,6 @@
 :root {
   --section-space: clamp(5rem, 8vw, 8.5rem);
+  --frame-radius: 7px;
   --page-gutter: clamp(1.5rem, 4.5vw, 5rem);
   --header-height: 5rem;
   --ink: #111;
@@ -193,7 +194,6 @@ ul {
 .section-inner > *,
 .project-grid > *,
 .about-grid > *,
-.education-grid > *,
 .contact-grid > *,
 .experience-grid > * {
   min-width: 0;
@@ -276,7 +276,7 @@ ul {
 }
 .image-frame--project {
   border-color: var(--line);
-  border-radius: 7px;
+  border-radius: var(--frame-radius);
 }
 .project-frame--barbershop {
   background: #f3f6fa;
@@ -652,47 +652,49 @@ ul {
   width: 60px;
   height: 60px;
 }
-.education-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  align-items: center;
-  gap: 4rem;
-}
 .qualification h3 {
   font-size: clamp(1.4rem, 2vw, 2.1rem);
   line-height: 1.5;
 }
 .qualification p {
   font-size: 1.05rem;
-  margin-top: 0.7rem;
+  margin-top: 0.35rem;
 }
-.uni-projects {
+.certificates {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.certificates h3 {
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  margin-bottom: 1.25rem;
+}
+.certificate-list {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 18rem));
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
-.uni-projects li {
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.15rem;
-  display: flex;
-  align-items: baseline;
-  gap: 1.8rem;
+.certificate-list a {
+  display: grid;
+  gap: 0.55rem;
 }
-.uni-projects span {
-  font-family: var(--font-hand);
-  font-size: 2rem;
+.certificate-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--frame-radius);
 }
-.beyond-work {
-  margin-top: 5rem;
+.all-certificates {
+  display: inline-block;
+  margin-top: 1.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-.beyond-work h3 {
-  font-size: clamp(2rem, 3.3vw, 3.3rem);
-  margin-bottom: 0.65rem;
-}
-.beyond-work p {
-  font-size: 1.1rem;
-}
-.beyond-work p span {
-  margin-inline: 0.5rem;
+.certificate-list a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .contact-grid {
   display: grid;
@@ -819,8 +821,10 @@ ul {
   .workflow ol {
     padding: 1.25rem;
   }
-  .education-grid {
-    gap: 2.5rem;
+}
+@media (max-width: 1100px) {
+  .certificate-list {
+    grid-template-columns: minmax(0, 16rem);
   }
 }
 @media (max-width: 760px) {
@@ -875,7 +879,6 @@ ul {
   .about-grid,
   .project-grid,
   .experience-grid,
-  .education-grid,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -1038,16 +1041,6 @@ ul {
   }
   .qualification p {
     font-size: 1rem;
-  }
-  .uni-projects li {
-    font-size: 1.1rem;
-  }
-  .beyond-work {
-    margin-top: 3rem;
-  }
-  .beyond-work p {
-    font-size: 1rem;
-    line-height: 2;
   }
   .contact-heading {
     font-size: clamp(6.5rem, 24vw, 11rem);

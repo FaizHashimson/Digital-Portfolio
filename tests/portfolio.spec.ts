@@ -49,7 +49,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     // Main grid columns must never collide, even as headings and body copy wrap.
     const collisions = await page
       .locator(
-        ".hero-grid, .about-grid, .project-grid, .experience-grid, .education-grid, .contact-grid",
+        ".hero-grid, .about-grid, .project-grid, .experience-grid, .contact-grid",
       )
       .evaluateAll((grids) =>
         grids.flatMap((grid) => {
@@ -144,7 +144,7 @@ test("contact, project links and empty image frames are valid", async ({
     page.locator('.project .button-link[target="_blank"]'),
   ).toHaveCount(3);
   await expect(page.locator(".placeholder-label")).toHaveCount(0);
-  await expect(page.locator("main img")).toHaveCount(5);
+  await expect(page.locator("main img")).toHaveCount(7);
   await expect(page.locator(".about-illustration img")).toHaveAttribute(
     "src",
     /faiz-about-illustration/,
