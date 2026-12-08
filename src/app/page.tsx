@@ -285,7 +285,8 @@ export default function HomePage() {
                 className="all-certificates"
                 href="https://drive.google.com/drive/folders/1tyZF449Efztdc2nPYU6SH2-Wg1pLg7nz"
               >
-                view all certificates <span aria-hidden="true">↗</span>
+                <span>view all certificates</span>
+                <span className="certificate-link-arrow" aria-hidden="true" />
               </a>
             </div>
           </div>
