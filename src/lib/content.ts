@@ -66,6 +66,6 @@ export const projects = [
 export const toolGroups = [
   { label: "build", tools: "Next.js · React · TypeScript" },
   { label: "manage", tools: "CMS · Cloudflare · GitHub" },
-  { label: "AI", tools: "Codex · ChatGPT · Gemini · Playwright" },
+  { label: "AI", tools: "Codex · ChatGPT · Antigravity · Gemini" },
   { label: "track", tools: "GA4 · Tag Manager · Stripe" },
 ];
